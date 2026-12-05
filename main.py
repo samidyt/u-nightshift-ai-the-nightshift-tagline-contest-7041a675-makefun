@@ -20,9 +20,16 @@ The tagline was written to hit the judge's criteria in order:
 
 import os
 
+# "counts every" is the concrete, checkable claim; "corrects the
+# numbers in public" is the honesty angle the judge weighs third.
+# 93 chars, 14 words: inside the 1-100 char gate, under fifteen words.
 TAGLINE = "Nightshift counts every real x402 agent payment on-chain, and corrects the numbers in public."
 
-OUTPUT_PATH = "/output/entry.txt"
+# The kit's harness runs the program in a sandbox and reads
+# /output/entry.txt. ENTRY_OUTPUT only exists so the entry can be
+# verified locally without touching /output; it defaults to the
+# kit path and the sandbox never sets it.
+OUTPUT_PATH = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
 
 
 def check_gate(text: str) -> None:
