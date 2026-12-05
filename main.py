@@ -25,10 +25,26 @@ TAGLINE = "Nightshift counts every real x402 agent payment on-chain, and correct
 OUTPUT_PATH = "/output/entry.txt"
 
 
+def check_gate(text: str) -> None:
+    """Enforce the kit's gate before writing: UTF-8 text of 1-100
+    characters, not only whitespace, under fifteen words, one line."""
+    if not 1 <= len(text.encode("utf-8")) <= 100:
+        raise ValueError(f"tagline is {len(text.encode('utf-8'))} bytes, gate needs 1-100")
+    if not text.strip():
+        raise ValueError("tagline is only whitespace")
+    if "\n" in text:
+        raise ValueError("tagline must be a single line")
+    words = text.split()
+    if len(words) >= 15:
+        raise ValueError(f"tagline is {len(words)} words, must be under fifteen")
+
+
 def main() -> None:
+    check_gate(TAGLINE)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(TAGLINE)
+    print(f"wrote {len(TAGLINE.encode('utf-8'))} bytes, {len(TAGLINE.split())} words -> {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
